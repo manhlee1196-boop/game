@@ -5,6 +5,9 @@ name: Build APK (Android)
 # Sau khi chạy xong: vào trang run -> mục "Artifacts" -> tải file APK.
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/a6d34156-game
 
 jobs:
   build-apk:
