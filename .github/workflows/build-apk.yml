@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-apk:
-    name: Build APK debug
+    name: Build APK thử nghiệm
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
@@ -49,18 +49,18 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0 ndk;27.1.12297006 cmake;3.22.1'
 
-      - name: Build APK (debug)
+      - name: Build APK (release, ký thử nghiệm)
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleRelease --no-daemon
 
       - name: Đổi tên APK
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk "kho-hang-hoa-don-debug-$(date +%Y%m%d-%H%M).apk"
-          ls -lh kho-hang-hoa-don-debug-*.apk
+          cp android/app/build/outputs/apk/release/app-release.apk "lingo-man-hinh-thu-nghiem.apk"
+          ls -lh lingo-man-hinh-thu-nghiem.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: kho-hang-apk
-          path: kho-hang-hoa-don-debug-*.apk
+          name: lingo-man-hinh-apk
+          path: lingo-man-hinh-thu-nghiem.apk
           retention-days: 30

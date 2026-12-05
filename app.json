@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "Kho Hàng & Hóa Đơn",
-    "slug": "kho-hang-hoa-don",
+    "name": "Lingo màn hình",
+    "slug": "lingo-man-hinh",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "scheme": "kohanghuadon",
+    "scheme": "lingomanhinh",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -14,10 +14,10 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.kohang.hoadon"
+      "bundleIdentifier": "com.lingomanhinh.app"
     },
     "android": {
-      "package": "com.kohang.hoadon",
+      "package": "com.lingomanhinh.app",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#2757D6",
@@ -31,12 +31,13 @@
     },
     "plugins": [
       "expo-router",
+      "./plugins/withScreenTranslate",
       [
-        "expo-camera",
+        "expo-image-picker",
         {
-          "cameraPermission": "Ứng dụng cần quyền camera để quét mã vạch sản phẩm",
-          "microphonePermission": false,
-          "recordAudioAndroid": false
+          "photosPermission": "Chọn ảnh có văn bản để dịch trên thiết bị.",
+          "cameraPermission": "Dùng máy ảnh để chụp văn bản cần dịch.",
+          "microphonePermission": false
         }
       ]
     ]
